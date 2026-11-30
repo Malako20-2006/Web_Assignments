@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>معمل الويب 3 - تخزين البيانات و jQuery</title>
+<style>
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f3f4f6;
+  color: #222;
+  margin: 0;
+  padding: 25px 15px;
+  line-height: 1.7;
+}
+.wrap {
+  max-width: 860px;
+  margin: auto;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  padding: 28px 32px;
+  border-radius: 6px;
+}
+.top {
+  border-bottom: 2px solid #1e3a5f;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  text-align: center;
+}
+.top h1 { margin: 6px 0; font-size: 22px; color: #1e3a5f; }
+.top p { margin: 2px 0; color: #555; font-size: 14px; }
+.note {
+  background: #f8fafc;
+  border-right: 4px solid #1e3a5f;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+.card {
+  border: 1px solid #d5d9df;
+  border-radius: 5px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background: #fff;
+}
+.card.b1 { border-right: 4px solid #1e6091; }
+.card.b2 { border-right: 4px solid #2a9d8f; }
+.card.b3 { border-right: 4px solid #6a4c93; }
+.card.b4 { border-right: 4px solid #0769ad; }
+.card h3 { margin: 0 0 8px 0; font-size: 18px; color: #1f2937; }
+.card p { margin: 0 0 12px 0; font-size: 14px; color: #4b5563; }
+.tag {
+  float: left;
+  font-size: 12px;
+  background: #eef2f6;
+  padding: 2px 8px;
+  border-radius: 3px;
+  color: #444;
+}
+.go {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  background: #1e6091;
+  padding: 7px 15px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.go:hover { opacity: 0.9; }
+.foot {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e7eb;
+  text-align: center;
+  font-size: 13px;
+  color: #6b7280;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <p>قسم تقنية المعلومات - مقرر تطوير تطبيقات الويب</p>
+    <h1>المعمل الثالث: حفظ البيانات في المتصفح ومكتبة jQuery</h1>
+    <p>Web Storage (localStorage &amp; sessionStorage) - Cookies - jQuery</p>
+  </div>
+
+  <div class="note">
+    هذا الملخص العملي يغطي مواضيع المعمل الثالث: حفظ البيانات الدائمة والمؤقتة في المتصفح، التعامل مع ملفات تعريف الارتباط، وأساسيات التعامل مع العناصر والأحداث باستخدام مكتبة jQuery.
+  </div>
+
+  <div class="card b1">
+    <span class="tag">localstorage.html</span>
+    <h3>1. التخزين المحلي الدائم (localStorage)</h3>
+    <p>حفظ البيانات داخل المتصفح بشكل دائم لا يضيع عند إعادة تحميل الصفحة أو إغلاق المتصفح، مع دوال الإضافة والقراءة والحذف وتحويل المصفوفات عبر JSON.</p>
+    <a class="go" href="localstorage.html" style="background:#1e6091;">فتح تطبيق قائمة المهام</a>
+  </div>
+
+  <div class="card b2">
+    <span class="tag">sessionstorage.html</span>
+    <h3>2. تخزين الجلسة المؤقتة (sessionStorage)</h3>
+    <p>تخزين بيانات مرتبطة بالتبويب الحالي فقط؛ تبقى البيانات عند تحديث الصفحة (F5) وتُمسح تلقائياً بمجرد إغلاق التبويب، مثل عداد الزيارات ومسودات النماذج.</p>
+    <a class="go" href="sessionstorage.html" style="background:#2a9d8f;">فتح تطبيق المسودة المؤقتة</a>
+  </div>
+
+  <div class="card b3">
+    <span class="tag">cookes.html</span>
+    <h3>3. ملفات تعريف الارتباط (Cookies)</h3>
+    <p>إنشاء الكوكيز وقراءتها عبر document.cookie، وتحديد مدة الصلاحية بالثواني (max-age)، وحذفها برمجياً، مع مثال يوضح البيانات التي يمكن قراءتها من المتصفح.</p>
+    <a class="go" href="cookes.html" style="background:#6a4c93;">فتح تطبيق الكوكيز</a>
+  </div>
+
+  <div class="card b4">
+    <span class="tag">jquery.html</span>
+    <h3>4. أساسيات مكتبة jQuery</h3>
+    <p>استخدام المحددات ودوال تغيير النصوص والتنسيق (text, html, css, toggleClass)، والتأثيرات (hide, show, fadeToggle, slideToggle)، وأحداث الإدخال وإضافة وحذف العناصر ديناميكياً.</p>
+    <a class="go" href="jquery.html" style="background:#0769ad;">فتح تطبيق jQuery</a>
+  </div>
+
+  <div class="foot">
+    تطبيقات المعمل الثالث - تقنيات وتطوير تطبيقات الويب
+  </div>
+</div>
+</body>
+</html>

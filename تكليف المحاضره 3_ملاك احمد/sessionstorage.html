@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>2. شرح sessionStorage</title>
+<style>
+body { font-family: Tahoma, sans-serif; max-width: 520px; margin: 40px auto; background: #f4f6f8; padding: 20px; }
+.card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+.back { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+.back a { color: #2a9d8f; text-decoration: none; font-size: 14px; font-weight: bold; }
+input, textarea, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin: 7px 0;
+  font-size: 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+button { background: #2a9d8f; color: #fff; border: none; cursor: pointer; }
+.badge { background: #e9c46a; padding: 4px 10px; border-radius: 4px; display: inline-block; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="back">
+    <a href="index.html">← العودة إلى الصفحة الرئيسية</a>
+  </div>
+  <h2>تطبيق sessionStorage: حفظ مسودة مؤقتة</h2>
+  <p>عدد مرات تحديث هذا التبويب: <span class="badge" id="visitCounter">0</span></p>
+  <p>اكتب بياناتك ثم اضغط F5 وستبقى، وإذا فتحت الرابط في تبويب جديد سيبدأ من الصفر.</p>
+
+  <input type="text" id="fullName" placeholder="الاسم الكامل" oninput="saveDraft()">
+  <textarea id="notes" rows="4" placeholder="ملاحظاتك..." oninput="saveDraft()"></textarea>
+  <button onclick="submitForm()">إرسال النموذج ومسح الجلسة</button>
+</div>
+
+<script>
+var saved = sessionStorage.getItem("tab_reloads");
+var count = 0;
+if (saved !== null) {
+  count = Number(saved);
+}
+count = count + 1;
+sessionStorage.setItem("tab_reloads", count);
+document.getElementById("visitCounter").textContent = count;
+
+window.addEventListener("DOMContentLoaded", function() {
+  document.getElementById("fullName").value = sessionStorage.getItem("draft_name") || "";
+  document.getElementById("notes").value = sessionStorage.getItem("draft_notes") || "";
+});
+
+function saveDraft() {
+  sessionStorage.setItem("draft_name", document.getElementById("fullName").value);
+  sessionStorage.setItem("draft_notes", document.getElementById("notes").value);
+}
+
+function submitForm() {
+  alert("تم إرسال البيانات بنجاح!");
+  sessionStorage.clear();
+  document.getElementById("fullName").value = "";
+  document.getElementById("notes").value = "";
+  document.getElementById("visitCounter").textContent = "0";
+}
+</script>
+</body>
+</html>

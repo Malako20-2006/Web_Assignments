@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>3. شرح Cookies</title>
+<style>
+body { font-family: Tahoma, sans-serif; max-width: 540px; margin: 40px auto; background: #f4f6f8; padding: 20px; }
+.card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+.back { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+.back a { color: #6a4c93; text-decoration: none; font-size: 14px; font-weight: bold; }
+select, input, button { padding: 9px 10px; font-size: 15px; margin: 5px 2px; border-radius: 5px; border: 1px solid #ccc; }
+button { background: #6a4c93; color: #fff; border: none; cursor: pointer; }
+button.danger { background: #c1121f; }
+pre { background: #1d1e22; color: #a8ff60; padding: 12px; border-radius: 5px; overflow-x: auto; direction: ltr; text-align: left; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="back">
+    <a href="index.html">← العودة إلى الصفحة الرئيسية</a>
+  </div>
+  <h2>تطبيق Cookies: تفضيلات المستخدم بعمر زمني</h2>
+  <p>سيتم حفظ الكوكي لمدة <strong>30 ثانية</strong> لتجربة انتهاء الصلاحية.</p>
+
+  <input type="text" id="username" placeholder="اسم المستخدم">
+  <select id="themeSelect">
+    <option value="light">الوضع النهاري (Light)</option>
+    <option value="dark">الوضع الليلي (Dark)</option>
+  </select>
+  <br>
+  <button onclick="savePreferences()">حفظ الكوكيز (30 ثانية)</button>
+  <button onclick="showCookies()">تحديث العرض</button>
+  <button class="danger" onclick="deleteCookies()">حذف الكوكيز فوراً</button>
+  <button onclick="cookieRiskDemo()">محاكاة خطر الكوكي</button>
+
+  <h4>محتوى document.cookie الحالي:</h4>
+  <pre id="cookieOutput">لا توجد كوكيز محفوظة</pre>
+</div>
+
+<script>
+function setCookie(name, val, sec) {
+  document.cookie = encodeURIComponent(name) + "=" + encodeURIComponent(val) + "; max-age=" + sec + "; path=/";
+}
+
+function getCookie(name) {
+  if (document.cookie == "") return null;
+  var arr = document.cookie.split("; ");
+  for (var i = 0; i < arr.length; i++) {
+    var parts = arr[i].split("=");
+    if (decodeURIComponent(parts[0]) === name) {
+      return decodeURIComponent(parts[1] || "");
+    }
+  }
+  return null;
+}
+
+function savePreferences() {
+  var user = document.getElementById("username").value.trim();
+  if (user == "") user = "زائر";
+  var theme = document.getElementById("themeSelect").value;
+
+  setCookie("user_name", user, 30);
+  setCookie("site_theme", theme, 30);
+  applyTheme();
+  showCookies();
+}
+
+function deleteCookies() {
+  setCookie("user_name", "", 0);
+  setCookie("site_theme", "", 0);
+  setCookie("demo_track_info", "", 0);
+  applyTheme();
+  showCookies();
+}
+
+function applyTheme() {
+  var theme = getCookie("site_theme");
+  if (theme == "dark") {
+    document.body.style.background = "#222831";
+  } else {
+    document.body.style.background = "#f4f6f8";
+  }
+}
+
+function showCookies() {
+  var out = document.getElementById("cookieOutput");
+  if (document.cookie !== "") {
+    out.textContent = document.cookie;
+  } else {
+    out.textContent = "لا توجد كوكيز (إما لم تُحفظ أو انتهت مدتها)";
+  }
+}
+
+function cookieRiskDemo() {
+  var t = new Date().toLocaleTimeString();
+  var scr = screen.width + "x" + screen.height;
+  var lang = navigator.language;
+  var url = window.location.href;
+
+  var info = "Time=" + t + " | Screen=" + scr + " | Lang=" + lang + " | URL=" + url;
+  setCookie("demo_track_info", info, 30);
+
+  var out = document.getElementById("cookieOutput");
+  if (out) {
+    out.textContent = document.cookie + "\n\n" +
+      "- الوقت: " + t + "\n" +
+      "- مقاس الشاشة: " + scr + "\n" +
+      "- لغة المتصفح: " + lang + "\n" +
+      "- الرابط الحالي: " + url + "\n" +
+      "- تنبيه: لا تقبل الكوكيز عشوائياً في أي موقع لأنها قد تُستخدم للتتبع أو سرقة الجلسة إذا لم تكن محمية.";
+  } else {
+    showCookies();
+  }
+}
+
+cookieRiskDemo();
+applyTheme();
+</script>
+</body>
+</html>
