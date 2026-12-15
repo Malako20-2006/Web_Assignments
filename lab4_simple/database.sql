@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS school_db CHARACTER SET utf8mb4;
+USE school_db;
+
+CREATE TABLE IF NOT EXISTS student_list (
+    std_id INT AUTO_INCREMENT PRIMARY KEY,
+    std_name VARCHAR(100) NOT NULL,
+    age INT NOT NULL,
+    std_order INT NOT NULL,
+    photo VARCHAR(100) NOT NULL
+) CHARACTER SET utf8mb4;
